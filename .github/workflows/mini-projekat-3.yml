@@ -1,0 +1,47 @@
+name: Mini projekat 3 - API quality and security
+
+on:
+  push:
+    paths:
+      - 'mini-projekat-3/**'
+      - '.github/workflows/mini-projekat-3.yml'
+  pull_request:
+    paths:
+      - 'mini-projekat-3/**'
+      - '.github/workflows/mini-projekat-3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-security:
+    name: ruff-mypy-pytest-bandit-pip-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mini-projekat-3
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: mini-projekat-3/pyproject.toml
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+      - name: Ruff
+        run: python -m ruff check .
+      - name: Mypy
+        run: python -m mypy src
+      - name: Pytest
+        run: python -m pytest -v
+      - name: Bandit security scan
+        run: python -m bandit -r src -ll
+      - name: Dependency vulnerability audit
+        run: python -m pip_audit --skip-editable
