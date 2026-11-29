@@ -9,32 +9,60 @@
 
 ## Pregled zadataka
 
-Ovaj GitHub repozitorijum sadrži pripremni zadatak i dva mini projekta iz predmeta Napredno programiranje.
+Ovaj GitHub repozitorijum sadrži pripremni zadatak i tri mini projekta iz predmeta Napredno programiranje.
 
 | Zadatak | Opis | Lokacija |
 |---|---|---|
 | Priprema radnog okruženja (3 boda) | Python, GitHub, pytest, Ruff i funkcija za prosječnu cijenu | Glavni folder |
 | Mini projekat 1 (4 boda) | Refaktoring obrade rezervacija, SOLID principi i Protocol interfejsi | [mini-projekat-1](mini-projekat-1/) |
 | Mini projekat 2 (6 bodova) | ML eksperimenti, obrasci projektovanja i Iris dataset | [mini-projekat-2](mini-projekat-2/) |
+| Mini projekat 3 (6 bodova) | Testiran i obezbijeđen FastAPI,
+18 pytest testova i bezbjednosne provjere |
+[mini-projekat-3](mini-projekat-3/) |
 
 ## Struktura repozitorijuma
 
-```text
 NP-Erol-Dacic/
-├── .github/workflows/
+├── .github/
+│   └── workflows/
+│       ├── python-tests.yml
+│       ├── mini-projekat-2.yml
+│       └── mini-projekat-3.yml
 ├── mini-projekat-1/
-│   ├── src/rezervacije/
+│   ├── src/
+│   │   └── rezervacije/
 │   ├── tests/
+│   ├── data/
+│   ├── docs/
+│   ├── legacy/
+│   ├── pyproject.toml
 │   └── README.md
 ├── mini-projekat-2/
-│   ├── src/ml_experiment/
+│   ├── src/
+│   │   └── ml_experiment/
 │   ├── tests/
+│   ├── pyproject.toml
+│   ├── requirements.txt
+│   └── README.md
+├── mini-projekat-3/
+│   ├── src/
+│   │   └── reservation_api/
+│   │       ├── __init__.py
+│   │       ├── main.py
+│   │       ├── models.py
+│   │       └── service.py
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   └── test_api.py
+│   ├── pyproject.toml
 │   └── README.md
 ├── tests/
+│   └── test_prosjecna_cijena.py
 ├── prosjecna_cijena.py
+├── requirements-dev.txt
 ├── pyproject.toml
+├── .gitignore
 └── README.md
-```
 
 ## Testiranje
 

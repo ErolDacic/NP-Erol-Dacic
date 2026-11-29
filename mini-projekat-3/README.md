@@ -93,11 +93,11 @@ python -m pip_audit --skip-editable
 
 | Provjera | Lokalno | GitHub Actions |
 |---|---|---|
-| Ruff | Pokrenuti | Provjeriti |
-| mypy | Pokrenuti | Provjeriti |
-| pytest | Pokrenuti | Provjeriti |
-| Bandit | Pokrenuti | Provjeriti |
-| pip-audit | Pokrenuti | Provjeriti |
+| Ruff | Pokrenuti | Provjereno |
+| mypy | Pokrenuti | Provjereno |
+| pytest | Pokrenuti | Provjereno |
+| Bandit | Pokrenuti | Provjereno |
+| pip-audit | Pokrenuti | Provjereno |
 
 ## 5. Testni slučajevi
 
@@ -134,7 +134,23 @@ NP-Erol-Dacic/
 
 ### Nalazi i ispravke
 
-Prilikom lokalnog testiranja upisati stvarni rezultat `bandit` i `pip-audit` provjera. Ukoliko alat pronađe nalaz, ažurirati kod ili zavisnost, ponoviti provjere i evidentirati datum, nalaz i ispravku. **Ne prijavljivati neizvršenu provjeru kao uspješnu.**
+Bezbjednosna provjera izvršena je 29.11.2026.
+
+Bandit je analizirao 101 liniju izvornog koda i nije
+pronašao bezbjednosne probleme.
+
+pip-audit nije pronašao poznate ranjivosti u provjerenim
+instaliranim zavisnostima. Lokalni editable paket je preskočen.
+
+Tokom razvoja Ruff je prijavio jednu nepravilnost u
+redosljedu import naredbi u tests/conftest.py.
+Problem je ispravljen komandom:
+
+python -m ruff check . --fix
+
+Nakon ispravke svih 18 pytest testova je uspješno prošlo.
+
+GitHub Actions workflow je uspješno završen za commit 8882d4a.
 
 ## 8. AI asistencija
 
