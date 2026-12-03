@@ -1,0 +1,11 @@
+         4 function calls in 0.561 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.561    0.561    0.561    0.561 C:\Users\EDAC\Downloads\NP-Erol-Dacic-rad\mini-projekat-4\src\reservation_analytics\analytics.py:16(revenue_python)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 C:\Users\EDAC\Downloads\NP-Erol-Dacic-rad\mini-projekat-4\src\reservation_analytics\data.py:27(size)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+

@@ -9,7 +9,7 @@
 
 ## Pregled zadataka
 
-Ovaj GitHub repozitorijum sadrži pripremni zadatak i tri mini projekta iz predmeta Napredno programiranje.
+Ovaj GitHub repozitorijum sadrži pripremni zadatak i četiri mini projekta iz predmeta Napredno programiranje.
 
 | Zadatak | Opis | Lokacija |
 |---|---|---|
@@ -19,6 +19,7 @@ Ovaj GitHub repozitorijum sadrži pripremni zadatak i tri mini projekta iz predm
 | Mini projekat 3 (6 bodova) | Testiran i obezbijeđen FastAPI,
 18 pytest testova i bezbjednosne provjere |
 [mini-projekat-3](mini-projekat-3/) |
+| Mini projekat 4 (5 bodova) | Optimizacija i skaliranje obrade podataka, NumPy ubrzanje, profilisanje i Dask | [mini-projekat-4](mini-projekat-4/) |
 
 ## Struktura repozitorijuma
 
@@ -63,6 +64,16 @@ NP-Erol-Dacic/
 ├── pyproject.toml
 ├── .gitignore
 └── README.md
+├── mini-projekat-4/
+│   ├── src/
+│   │   └── reservation_analytics/
+│   ├── tests/
+│   ├── reports/
+│   │   ├── RESULTS.md
+│   │   ├── profiling.txt
+│   │   └── benchmark.png
+│   ├── pyproject.toml
+│   └── README.md
 
 ## Testiranje
 
