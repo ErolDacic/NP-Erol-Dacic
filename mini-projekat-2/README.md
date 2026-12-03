@@ -197,6 +197,48 @@ AI alat (ChatGPT) korišćen je kao pomoć pri:
 - osmišljavanju pytest testova.
 
 Konačnu odgovornost za provjeru, razumijevanje i eventualne izmjene koda ima autor projekta. Prije predaje student treba samostalno pokrenuti program i testove, pregledati implementaciju i biti spreman da objasni svaki obrazac. Ako je korišćen još neki AI alat, navesti ga ovdje i opisati konkretnu upotrebu.
+### Konkretni primjeri korišćenja AI alata
+
+**AI alat:** ChatGPT (OpenAI)
+
+AI alat korišćen je za izradu početne implementacije, organizaciju koda, dokumentovanje obrazaca projektovanja i pripremu testova. Generisani kod je zatim provjeren lokalnim izvršavanjem, pytest testovima i Ruff analizom.
+
+**Primjer 1 — Projektovanje ML okvira**
+
+Upit: „Implementiraj mini Python okvir za eksperimente mašinskog učenja koristeći Factory, Strategy, Observer, Template Method i Decorator obrasce projektovanja. Koristi scikit-learn i Iris dataset.“
+
+Rezultat: Projekat je organizovan u module `models.py`, `metrics.py`, `observers.py`, `experiment.py`, `decorators.py` i `demo.py`.
+
+**Primjer 2 — Pisanje testova**
+
+Upit: „Napiši pytest testove za kreiranje ML modela, evaluacione metrike, Observer mehanizam i kompletan tok eksperimenta.“
+
+Rezultat: Pripremljeno je 11 pytest testova. Svi testovi uspješno su prošli na lokalnom računaru.
+
+**Primjer 3 — Dokumentacija i dijagram klasa**
+
+Upit: „Pripremi README dokumentaciju za mini ML okvir, objasni primijenjene obrasce projektovanja i uključi Mermaid classDiagram.“
+
+Rezultat: Dokumentovani su korišćeni obrasci, struktura projekta, postupak instalacije i pokretanja, kao i odnosi između glavnih klasa.
+
+### Uočeni nedostaci i ispravke
+
+Tokom provjere generisanog projekta uočeni su sljedeći problemi:
+
+1. **Nedostajuća razvojna zavisnost:** GitHub Actions nije mogao pokrenuti Ruff jer biblioteka nije bila uključena u razvojne zavisnosti. Problem je ispravljen dodavanjem Ruff-a u `pyproject.toml`.
+2. **Neispravan redosljed import naredbi:** Ruff je prijavio probleme sa organizacijom import naredbi. Automatski su ispravljeni komandom `python -m ruff check mini-projekat-2 --fix`.
+3. **Zastarjela dokumentacija:** Početna README uputstva odnosila su se na samostalnu ZIP verziju projekta. Ažurirana su kako bi odgovarala zajedničkom GitHub repozitorijumu.
+
+### Završna provjera
+
+Nakon ispravki potvrđeni su sljedeći rezultati:
+
+- Svih 11 pytest testova uspješno prolazi.
+- Ruff analiza završava porukom `All checks passed!`.
+- Sva tri modela (Logistic Regression, Decision Tree i KNN) uspješno su testirana na Iris skupu podataka.
+- Obje GitHub Actions provjere uspješno su završene nakon ispravki.
+
+AI alat je korišćen kao pomoć pri implementaciji i dokumentovanju, a rezultati su provjereni izvršavanjem koda i automatskim testovima.
 
 ## 8. Napomene za predaju
 
